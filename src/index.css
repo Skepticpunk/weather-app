@@ -1,0 +1,14 @@
+body {
+  display:  grid;
+  grid-template-columns: 1fr 1fr;
+}
+#mainView {
+  background-color: skyblue;
+}
+#sideView {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+#sidePanel1 {
+  background-color: gray;
+}
