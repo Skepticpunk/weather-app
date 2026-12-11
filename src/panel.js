@@ -6,7 +6,7 @@ class panelDisplay {
   #panelDisplay
   #panelData
   printResponse() {
-    this.#panelDisplay.textContent = JSON.parse(this.#panelData);
+    this.#panelDisplay.textContent = (this.#panelData);
   }
 }
 
