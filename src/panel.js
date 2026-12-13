@@ -8,6 +8,13 @@ class panelDisplay {
   printResponse() {
     this.#panelDisplay.textContent = ("query result: " + JSON.stringify(this.#panelData));
   }
+  renderForm() {
+    // clear panel
+    this.#panelDisplay.textContent = ''
+    // create, name and append elements
+
+    // attach event listeners
+  }
 }
 
 export { panelDisplay }
