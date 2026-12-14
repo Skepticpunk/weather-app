@@ -10,7 +10,7 @@ class panelDisplay {
   }
   renderForm(formName) {
     // clear panel
-    this.#panelDisplay.textContent = ''
+    //this.#panelDisplay.textContent = ''
     // create elements
     const addressForm = document.createElement('form');
     const fieldSet = document.createElement('fieldset');
@@ -18,15 +18,21 @@ class panelDisplay {
     const addressField = document.createElement('input');
     const submitButton = document.createElement('button');
     // set element attributes
-    idTag = formName;
+    const idTag = formName;
     addressForm.id = idTag + 'AddressForm';
+    legend.textContent = 'enter address';
     fieldSet.id = idTag + 'FieldSet';
     addressField.id = idTag + 'AddressField';
     submitButton.id = idTag + 'SubmitButton';
+    submitButton.textContent = 'Submit';
     // attach event listeners
 
     // append elements
-
+    addressForm.append(fieldSet);
+    fieldSet.append(legend);
+    fieldSet.append(addressField);
+    fieldSet.append(submitButton);
+    this.#panelDisplay.append(addressForm);
   }
 }
 
