@@ -4,5 +4,5 @@ import "./index.css";
 
 const apiQuery = new queryData;
 await apiQuery.getQuery("08055");
-const mainPanel = new panelDisplay(document.querySelector("#mainView"), apiQuery.data);
+const mainPanel = new panelDisplay(document.querySelector("#mainView"), apiQuery);
 mainPanel.renderForm();

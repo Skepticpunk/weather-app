@@ -6,7 +6,7 @@ class panelDisplay {
   #panelDisplay
   #panelData
   printResponse() {
-    this.#panelDisplay.textContent = ('query result' + JSON.stringify(this.#panelData));
+    this.#panelDisplay.textContent = ('query result' + JSON.stringify(this.#panelData.data));
   }
   renderForm(formName) {
     // clear panel
@@ -20,13 +20,17 @@ class panelDisplay {
     // set element attributes
     const idTag = formName;
     addressForm.id = idTag + 'AddressForm';
+    addressForm.noValidate = true;
     legend.textContent = 'enter address';
     fieldSet.id = idTag + 'FieldSet';
     addressField.id = idTag + 'AddressField';
     submitButton.id = idTag + 'SubmitButton';
     submitButton.textContent = 'Submit';
     // attach event listeners
-
+    submitButton.addEventListener('click', (event) => { 
+      this.#panelData.getQuery(addressField.value);
+      this.printResponse()
+    });
     // append elements
     addressForm.append(fieldSet);
     fieldSet.append(legend);
