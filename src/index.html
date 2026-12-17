@@ -1,9 +1,39 @@
 <html>
   <body>
-    <div id="mainView">Nothing yet. Watch this space! Follow me for more hot gamer tips at gamecock2069@dickhead.cum!</div>
+    <div id="mainView">
+      <div id="tempDisplay">
+        <div id="resolvedAddress"></div>
+        <dif id="latLong"></dif>
+        <div id="dateTime"></div>
+        <div id="temp"></div>
+        <div id="min"></div>
+        <div id="max"></div>
+      </div>
+      <button id="tempScaleButton">Switch to Celcius</button>
+      <form id="addressForm">
+        <fieldset>
+          <legend>Address</legend>
+          <input
+            id="addressField"
+            type="text"
+            name="address"
+            placeholder="address/zip">
+          <button
+            id="submitButton">
+            Submit
+          </button>
+        </fieldset>
+      </form>
+    </div>
     <div id="sideView">
-      <div id="sidePanel1"></div>
-      <div id="sidePanel2"></div>
+      <div id="sidePanel1">
+        <div id="windSpeed"></div>
+        <div id="windDir"></div>
+      </div>
+      <div id="sidePanel2">
+        <div id="humidity"></div>
+        <div id="pressure"></div>
+      </div>
     </div>
   </body>
 </html>
