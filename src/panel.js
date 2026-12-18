@@ -6,7 +6,7 @@ class panelDisplay {
     this.#fieldSet = document.querySelector('#addressForm > fieldset')
     this.#legend = document.querySelector('#addressForm > fieldset > legend')
     this.#addressField = document.querySelector('#addressForm > fieldset > input')
-    this.#submitButton = document.querySelector('#addressForm > fieldset > button')
+    this.#submitButton = document.querySelector('#submitButton')
     this.#tempDisplay = document.querySelector('#tempDisplay')
     this.#resolvedAddress = document.querySelector('#resolvedAddress')
     this.#latLong = document.querySelector('#latLong')
@@ -29,7 +29,7 @@ class panelDisplay {
       this.#panelData.getQuery(addressField.value);
       this.printResponse()
     });
-    this.#tempScaleButton.addEventListener('click', this.toggleTempFormat)
+    this.#tempScaleButton.addEventListener('click', () => { this.toggleTempFormat() })
   }
   // main variables
   #panelDisplay
@@ -65,23 +65,26 @@ class panelDisplay {
     this.renderForm()
   }
   toggleTempFormat() {
-    console.log(this.#celsius)
     if(this.#celsius == false) {
-      this.#temp.textContent = (this.#panelData.temp - 32) / 1.8
+      this.#temp.textContent = (this.#panelData.data.temp - 32) / 1.8 + " C"
+      this.#min.textContent = (this.#panelData.data.tempmin - 32) / 1.8 + " C"
+      this.#max.textContent = (this.#panelData.data.tempmax - 32) / 1.8 + " C"
       this.#celsius = true
       this.#tempScaleButton.textContent = "Switch to Fahrenheit"
     } else {
-      this.#temp.textContent = this.#temp
+      this.#temp.textContent = this.#panelData.data.temp + " F"
+      this.#min.textContent = this.#panelData.data.tempmin + " F"
+      this.#max.textContent = this.#panelData.data.tempmax + " F"
       this.#celsius = false
-      this.tempScaleButton.textContent = "Switch to Celcius"
+      this.#tempScaleButton.textContent = "Switch to Celcius"
     }
   }
   renderWeather() {
     this.#resolvedAddress.textContent = this.#panelData.data.resolvedAddress;
     this.#latLong.textContent = this.#panelData.data.latitude.toString() + ", " + this.#panelData.data.longitude.toString();
-    this.#temp.textContent = this.#panelData.data.temp;
-    this.#min.textContent = this.#panelData.data.tempmin;
-    this.#max.textContent = this.#panelData.data.tempmax;
+    this.#temp.textContent = this.#panelData.data.temp + " F";
+    this.#min.textContent = this.#panelData.data.tempmin + " F";
+    this.#max.textContent = this.#panelData.data.tempmax + " F";
     this.#windSpeed.textContent = this.#panelData.data.windspeed;
     this.#windDir.textContent = this.#panelData.data.winddir;
     this.#humidity.textContent = this.#panelData.data.humidity;

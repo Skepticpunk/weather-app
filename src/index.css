@@ -6,6 +6,15 @@ body {
 #mainView {
   background-color: skyblue;
 }
+#tempDisplay { 
+  display: grid;
+  grid-template-rows: 1fr 1fr 5fr 2fr;
+  height: 100%;
+}
+#tempMinMax {
+  display: grid;
+  grid-template-columns: 1fr 1fr
+}
 #sideView {
   display: grid;
   grid-template-rows: 1fr 1fr;
