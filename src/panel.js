@@ -82,6 +82,7 @@ class panelDisplay {
   renderWeather() {
     this.#resolvedAddress.textContent = this.#panelData.data.resolvedAddress;
     this.#latLong.textContent = this.#panelData.data.latitude.toString() + ", " + this.#panelData.data.longitude.toString();
+    this.#dateTime.textContent = this.#panelData.data.datetime;
     this.#temp.textContent = this.#panelData.data.temp + " F";
     this.#min.textContent = this.#panelData.data.tempmin + " F";
     this.#max.textContent = this.#panelData.data.tempmax + " F";

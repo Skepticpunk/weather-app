@@ -7,11 +7,42 @@ body {
   background-color: skyblue;
 }
 #tempDisplay { 
+  padding: 0 4px;
   display: grid;
-  grid-template-rows: 1fr 1fr 5fr 2fr;
+  grid-template-rows: 1.5em 2em 8fr 2fr;
   height: 100%;
 }
+#location {
+  font-size: 1.2rem;
+}
+#resolvedAddress {
+  text-align: left;
+  align-content: center;
+}
+#latLong {
+  text-align: right;
+  align-content: center;
+}
+#dateTime {
+  font-size: 2rem;
+}
+#temp {
+  font-size: 6rem;
+}
 #tempMinMax {
+  font-size: 3rem;
+}
+#min {
+  background-color: blue;
+}
+#max {
+  background-color: red;
+}
+#dateTime, #temp, #tempMinMax {
+  text-align: center;
+  align-content: center;
+}
+#tempMinMax, #location {
   display: grid;
   grid-template-columns: 1fr 1fr
 }
