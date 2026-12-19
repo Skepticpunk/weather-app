@@ -9,7 +9,7 @@ body {
 #tempDisplay { 
   padding: 0 4px;
   display: grid;
-  grid-template-rows: 1.5em 2em 8fr 2fr;
+  grid-template-rows: 1.5em 2em 8fr 2fr 1fr 1fr;
   height: 100%;
 }
 #location {
@@ -38,18 +38,25 @@ body {
 #max {
   background-color: red;
 }
-#dateTime, #temp, #tempMinMax {
+#dateTime, #temp, #tempMinMax, #windspeed, #winddir, #windView, #humidityView {
   text-align: center;
   align-content: center;
 }
 #tempMinMax, #location {
   display: grid;
-  grid-template-columns: 1fr 1fr
+  grid-template-columns: 1fr 1fr;
 }
-#sideView {
+#windView, #humidityView {
+  display: grid;
+  grid-template-rows: 0.5fr 3fr 0.5fr 3fr;
+}
+#windSpeed, #windDir, #humidity, #pressure {
+  font-size: 3em;
+}
+#detailView {
   display: grid;
   grid-template-rows: 1fr 1fr;
 }
-#sidePanel1 {
+#windView {
   background-color: gray;
 }

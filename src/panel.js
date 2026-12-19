@@ -15,10 +15,10 @@ class panelDisplay {
     this.#min = document.querySelector('#min')
     this.#max = document.querySelector('#max')
     this.#tempScaleButton = document.querySelector('#tempScaleButton')
-    this.#windDisplay = document.querySelector('#windDisplay')
+    this.#windDisplay = document.querySelector('#windView')
     this.#windSpeed = document.querySelector('#windSpeed')
     this.#windDir = document.querySelector('#windDir')
-    this.#humidDisplay = document.querySelector('#humidDisplay')
+    this.#humidDisplay = document.querySelector('#humidityView')
     this.#humidity = document.querySelector('#humidity')
     this.#pressure = document.querySelector("#pressure")
     // init flags
@@ -86,10 +86,10 @@ class panelDisplay {
     this.#temp.textContent = this.#panelData.data.temp + " F";
     this.#min.textContent = this.#panelData.data.tempmin + " F";
     this.#max.textContent = this.#panelData.data.tempmax + " F";
-    this.#windSpeed.textContent = this.#panelData.data.windspeed;
+    this.#windSpeed.textContent = this.#panelData.data.windspeed + " mph";
     this.#windDir.textContent = this.#panelData.data.winddir;
-    this.#humidity.textContent = this.#panelData.data.humidity;
-    this.#pressure.textContent = this.#panelData.data.pressure;
+    this.#humidity.textContent = this.#panelData.data.humidity + "%";
+    this.#pressure.textContent = this.#panelData.data.pressure + " hPa";
   }
   renderForm(formName) {
     // set element attributes
@@ -102,7 +102,7 @@ class panelDisplay {
     this.#fieldSet.append(this.#legend);
     this.#fieldSet.append(this.#addressField);
     this.#fieldSet.append(this.#submitButton);
-    this.#panelDisplay.append(this.#addressForm);
+    this.#tempDisplay.append(this.#addressForm);
   }
 }
 
